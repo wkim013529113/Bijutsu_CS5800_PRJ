@@ -69,6 +69,7 @@ public class ReleaseRepositoryImpl implements ReleaseRepository {
                 .where(RELEASE.ID.eq(release.getId()))
                 .execute();
 
+        System.out.println(rowsUpdated);
         return rowsUpdated > 0 ? Optional.of(release) : Optional.empty();
     }
 
@@ -88,6 +89,8 @@ public class ReleaseRepositoryImpl implements ReleaseRepository {
                 .where(RELEASE.ID.eq(id))
                 .execute();
 
+        System.out.println(rowsDeleted);
         return rowsDeleted > 0;
+
     }
 }
